@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+# file soal dari kampus, bukan bagian project
+ets-mini-proyek-api.html.md

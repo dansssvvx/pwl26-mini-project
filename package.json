@@ -1,0 +1,35 @@
+{
+  "name": "pwl26-mini-project",
+  "version": "1.0.0",
+  "description": "ETS Mini Project REST API - Products & Orders (Express.js + MySQL + Prisma)",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "prisma migrate dev",
+    "generate": "prisma generate",
+    "seed": "node prisma/seed.js",
+    "studio": "prisma studio"
+  },
+  "keywords": [
+    "express",
+    "prisma",
+    "mysql",
+    "rest-api"
+  ],
+  "author": "Ahmad Ramadhani R (F1D02310102)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "joi": "^17.13.9"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  }
+}

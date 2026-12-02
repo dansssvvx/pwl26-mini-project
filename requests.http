@@ -1,0 +1,177 @@
+# ETS Mini Project REST API
+# Ahmad Ramadhani R - F1D02310102
+# Jalankan server dulu: npm run dev
+# Klik "Send Request" di atas setiap blok. Screenshot request + response.
+
+@base = http://localhost:3000/api
+@json = application/json
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - cek root
+GET http://localhost:3000/
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - daftar produk halaman 1
+GET {{base}}/products?halaman=1&ukuran=5
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - daftar produk halaman 2
+GET {{base}}/products?halaman=2&ukuran=2
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - filter kategori
+GET {{base}}/products?kategori=Aksesoris
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - detail produk
+GET {{base}}/products/1
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - tambah produk (201)
+POST {{base}}/products
+Content-Type: {{json}}
+
+{
+  "name": "SSD Samsung 970 EVO 500GB",
+  "category": "Penyimpanan",
+  "price": 799000,
+  "stock": 20,
+  "description": "NVMe M.2, baca 3500 MB/s"
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - ubah produk (200)
+# Sesuaikan id dengan produk yang baru ditambahkan
+PUT {{base}}/products/6
+Content-Type: {{json}}
+
+{
+  "name": "SSD Samsung 970 EVO Plus 500GB",
+  "category": "Penyimpanan",
+  "price": 825000,
+  "stock": 18,
+  "description": "NVMe M.2, versi Plus"
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - ubah produk id tidak ada (404)
+PUT {{base}}/products/999
+Content-Type: {{json}}
+
+{
+  "name": "Produk Tidak Ada",
+  "category": "Lainnya",
+  "price": 1000,
+  "stock": 1,
+  "description": "uji 404"
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - ubah produk nama duplikat (409)
+PUT {{base}}/products/6
+Content-Type: {{json}}
+
+{
+  "name": "Laptop ASUS Vivobook 14",
+  "category": "Penyimpanan",
+  "price": 825000,
+  "stock": 18,
+  "description": "sengaja memakai nama produk lain"
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - ubah produk body tidak lengkap (422)
+PUT {{base}}/products/6
+Content-Type: {{json}}
+
+{
+  "name": "SSD Samsung",
+  "price": "mahal"
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - hapus produk (204)
+DELETE {{base}}/products/6
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - hapus produk id tidak ada (404)
+DELETE {{base}}/products/999
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - hapus produk yang masih punya order (409)
+DELETE {{base}}/products/1
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - daftar order beserta produk (include)
+GET {{base}}/orders?halaman=1&ukuran=5
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - detail order beserta produk
+GET {{base}}/orders/1
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - buat order berhasil (201, stok berkurang)
+POST {{base}}/orders
+Content-Type: {{json}}
+
+{
+  "product_id": 1,
+  "customer_name": "Ahmad Ramadhani R",
+  "customer_nim": "F1D02310102",
+  "quantity": 2
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - buat order stok kurang (409)
+POST {{base}}/orders
+Content-Type: {{json}}
+
+{
+  "product_id": 1,
+  "customer_name": "Ahmad Ramadhani R",
+  "customer_nim": "F1D02310102",
+  "quantity": 999
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - buat order produk tidak ada (404)
+POST {{base}}/orders
+Content-Type: {{json}}
+
+{
+  "product_id": 999,
+  "customer_name": "Ahmad Ramadhani R",
+  "customer_nim": "F1D02310102",
+  "quantity": 1
+}
+
+###
+
+# F1D02310102 - Ahmad Ramadhani R - body tidak valid (422)
+POST {{base}}/orders
+Content-Type: {{json}}
+
+{
+  "product_id": 1,
+  "customer_name": "",
+  "customer_nim": "F1D02310102",
+  "quantity": 0
+}
