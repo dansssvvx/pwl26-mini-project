@@ -289,13 +289,14 @@ memuat nama atau NIM pada komentar request atau pada data yang diuji.
 | 6 | `06-put-product-404.png` | Ubah produk id tidak ada, 404 |
 | 7 | `07-put-product-409.png` | Ubah produk nama duplikat, 409 |
 | 8 | `08-put-product-422.png` | Body tidak valid, 422 |
-| 9 | `09-delete-product-204.png` | Hapus produk, 204 |
-| 10 | `10-delete-product-409.png` | Hapus produk yang punya order, 409 |
-| 11 | `11-get-orders-include.png` | Daftar order + data produk |
-| 12 | `12-post-order-201.png` | Order berhasil, 201 |
-| 13 | `13-phpmyadmin-stock.png` | Stok produk sebelum dan sesudah order di phpMyAdmin |
-| 14 | `14-post-order-409.png` | Order stok kurang, 409 |
-| 15 | `15-phpmyadmin-rollback.png` | Tidak ada order baru setelah 409 |
+| 9 | `09-post-product-400.png` | Body JSON rusak, 400 |
+| 10 | `10-delete-product-204.png` | Hapus produk, 204 |
+| 11 | `11-delete-product-409.png` | Hapus produk yang punya order, 409 |
+| 12 | `12-get-orders-include.png` | Daftar order + data produk |
+| 13 | `13-post-order-201.png` | Order berhasil, 201 |
+| 14 | `14-phpmyadmin-stock.png` | Stok produk sebelum dan sesudah order di phpMyAdmin |
+| 15 | `15-post-order-409.png` | Order stok kurang, 409 |
+| 16 | `16-phpmyadmin-rollback.png` | Tidak ada order baru setelah 409 |
 
 ## Deklarasi penggunaan AI
 

@@ -101,6 +101,17 @@ Content-Type: {{json}}
 
 ###
 
+# F1D02310102 - Ahmad Ramadhani R - body JSON rusak (400)
+POST {{base}}/products
+Content-Type: {{json}}
+
+{
+  "name": "Produk JSON Rusak",
+  "category": "Lainnya",
+  "price":
+
+###
+
 # F1D02310102 - Ahmad Ramadhani R - hapus produk (204)
 DELETE {{base}}/products/6
 
